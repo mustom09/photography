@@ -1,0 +1,511 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffffff;
+  color: #1a1714;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+}
+
+/* ── Nav ──────────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 52px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  color: #1a1714;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #555;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: #1a1714;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.home-root {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.hero {
+  min-height: 100vh;
+  padding-top: 90px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding-left: 52px;
+  padding-right: 52px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.hero.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-img-wrap {
+  position: relative;
+  flex: 0 0 420px;
+  height: 580px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-img-fallback {
+  position: absolute;
+  inset: 0;
+  background: #f0ece6;
+}
+
+.hero-img-wrap img + .hero-img-fallback {
+  display: none;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 420px;
+}
+
+.hero-eyebrow {
+  font-size: 0.64rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 1.05;
+  color: #1a1714;
+  margin-bottom: 28px;
+}
+
+.hero-title em {
+  font-style: italic;
+}
+
+.hero-bio {
+  font-size: 0.82rem;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: #777;
+  margin-bottom: 48px;
+  max-width: 320px;
+}
+
+.hero-series {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.series-btn {
+  background: none;
+  border: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: #1a1714;
+  cursor: pointer;
+  padding: 0;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  padding-bottom: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.series-btn:hover {
+  border-color: #1a1714;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 32px 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bbb;
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+  cursor: pointer;
+}
+
+.footer-links span:hover {
+  color: #1a1714;
+  transition: color 0.2s;
+}
+
+/* ── About Section ────────────────────────────────────────────────────────── */
+.about-section {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 120px 52px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.about-text {
+  flex: 1;
+  max-width: 440px;
+}
+
+.about-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  line-height: 1.08;
+  color: #1a1714;
+  margin-bottom: 28px;
+}
+
+.about-title em {
+  font-style: italic;
+}
+
+.about-bio {
+  font-size: 0.82rem;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: #777;
+  margin-bottom: 18px;
+  max-width: 380px;
+}
+
+.about-img-wrap {
+  position: relative;
+  flex: 0 0 380px;
+  height: 520px;
+}
+
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-img-fallback {
+  position: absolute;
+  inset: 0;
+  background: #f0ece6;
+}
+
+/* ── Cameras Section ──────────────────────────────────────────────────────── */
+.cameras-section {
+  padding: 80px 52px 120px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.cameras-eyebrow {
+  font-size: 0.64rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 48px;
+}
+
+.cameras-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 860px;
+}
+
+.camera-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+  color: #1a1714;
+  margin-bottom: 16px;
+}
+
+.camera-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.camera-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.camera-img-wrap:hover img {
+  transform: scale(1.03);
+}
+
+.camera-img-fallback {
+  position: absolute;
+  inset: 0;
+  background: #f0ece6;
+}
+
+/* ── Gallery Pages (shared) ───────────────────────────────────────────────── */
+.gallery-root {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.gallery-header {
+  padding: 140px 52px 60px;
+}
+
+.gallery-back {
+  background: none;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #aaa;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 36px;
+  display: block;
+  transition: color 0.2s;
+}
+
+.gallery-back:hover {
+  color: #1a1714;
+}
+
+.gallery-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  color: #1a1714;
+  line-height: 1.05;
+}
+
+.gallery-subtitle {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #bbb;
+  margin-top: 16px;
+}
+
+/* ── Photo Grid ───────────────────────────────────────────────────────────── */
+.photo-grid {
+  columns: 3;
+  column-gap: 14px;
+  padding: 0 52px 100px;
+}
+
+@media (max-width: 900px) {
+  .photo-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .photo-grid {
+    columns: 1;
+    padding: 0 24px 80px;
+  }
+}
+
+.photo-item {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.photo-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.photo-item:hover img {
+  transform: scale(1.03);
+}
+
+.photo-placeholder {
+  width: 100%;
+  background: #f5f2ee;
+  display: block;
+}
+
+.photo-caption {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bbb;
+  padding: 10px 0 4px;
+}
+
+.photo-item img {
+  width: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 2rem;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-image-frame {
+  position: relative;
+  width: 72vw;
+  height: 78vh;
+  max-width: 900px;
+  max-height: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+}
+
+.lightbox-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.current-image {
+  opacity: 1;
+}
+
+.incoming-image {
+  opacity: 0;
+  animation: crossfadeIn 0.7s ease-in-out forwards;
+}
+
+@keyframes crossfadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox-caption {
+  color: black;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  background: transparent;
+  border: none;
+  color: black;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: black;
+  font-size: 3rem;
+  cursor: pointer;
+  padding: 0 1rem;
+}
+
+.lightbox-arrow.left {
+  left: 1rem;
+}
+
+.lightbox-arrow.right {
+  right: 1rem;
+}
